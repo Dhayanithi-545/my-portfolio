@@ -643,18 +643,6 @@ function PortfolioHome({ dark }) {
                 </p>
               </div>
 
-              {/* Pillars */}
-              <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 0, marginTop: '12px' }}>
-                {['AI and Automation', 'Full-Stack', 'Machine Learning', 'Open to Freelance'].map((label, i, arr) => (
-                  <React.Fragment key={label}>
-                    <span style={{ fontFamily: disp, fontWeight: 700, fontSize: '9px', letterSpacing: '0.25em', textTransform: 'uppercase', color: '#78716c', padding: '0 10px' }}>
-                      {label}
-                    </span>
-                    {i < arr.length - 1 && <span className="pillar-sep" aria-hidden="true" style={{ color: '#d6d3d1' }}>|</span>}
-                  </React.Fragment>
-                ))}
-              </div>
-
               <NowWire dark={false} />
             </header>
           ) : (
@@ -670,19 +658,9 @@ function PortfolioHome({ dark }) {
               }}>
                 Dhayanithi Anandan
               </h1>
-              <p style={{ fontFamily: ser, color: '#a1a1aa', fontSize: '15px', letterSpacing: '0.15em', marginBottom: '20px' }}>
+              <p style={{ fontFamily: ser, color: '#a1a1aa', fontSize: '15px', letterSpacing: '0.15em', marginBottom: 0 }}>
                 AI Engineer · Freelance Developer
               </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {['AI and Automation', 'Full-Stack', 'Machine Learning', 'Open to Freelance'].map(tag => (
-                  <span key={tag} style={{
-                    fontFamily: mono, fontSize: '9px', letterSpacing: '0.25em', textTransform: 'uppercase',
-                    padding: '3px 10px', borderRadius: '3px',
-                    border: '1px solid rgba(52,211,153,0.22)',
-                    color: 'rgba(74,222,128,0.65)', background: 'rgba(6,78,59,0.14)',
-                  }}>{tag}</span>
-                ))}
-              </div>
 
               <NowWire dark={true} />
             </header>
