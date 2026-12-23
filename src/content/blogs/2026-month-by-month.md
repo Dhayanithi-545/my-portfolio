@@ -1,0 +1,100 @@
+---
+title: "My 2026, Month by Month"
+subtitle: "What I built, what went wrong, and a lot of movies."
+excerpt: "From getting rejected in interviews and losing money in the stock market, to cold calls during lunch, my first internship, a Kerala trip, and helping my dad with borewell motors. Here is my 2026."
+date: "2026-12-23"
+category: "Year in Review"
+tags: ["2026", "Personal"]
+featured: true
+published: true
+---
+
+This year was not some perfect success story. It had rejections, small wins, confusion, happy days, and boring days. Honestly, I just tried a lot of things and learned along the way.
+
+One thing never changed in all 12 months. ==I watched at least 4 to 5 movies every single week.== That is the minimum count.
+
+Here is what happened each month.
+
+---
+
+## January
+
+January was a cool and experimental month for me.
+
+I gave my **4th interview** at a Kolkata based deep tech AI company, and I got rejected again. I had been trying for an internship since 2025, so I felt really frustrated. Instead of sitting upset, I started building **[BeeBot AI](https://beebot-ai.vercel.app)**.
+
+At the end of January, I took a big risk and put some money into the stock market. For me at that time, it was a big amount. I took a loss there. Still, I don't regret it much because ==I love trying new things, even if I fail.==
+
+## February
+
+This month was mostly about researching how to actually build BeeBot AI. I explored different approaches and slowly started coding it.
+
+## March
+
+In March, I focused fully on building **[BeeBot AI](https://beebot-ai.vercel.app)**.
+
+At the same time, I didn't want to just build projects sitting at home. I wanted to try freelancing. So every day during my college lunch break, from **12 to 1 pm**, I started doing cold calls to bakery shops, tutoring centres, and hardware shops. Around **15 to 20 calls a day**. It sounded crazy, but I actually enjoyed it.
+
+By the end of March, ==I got my first freelance client.==
+
+## April
+
+April was packed and honestly a little overwhelming in a good way.
+
+I finished building BeeBot AI and completed the project for my first client. Through my cold calling, I also got a **second freelance client**.
+
+At the end of the month, I started reaching out to founders to market BeeBot AI. I got good feedback from them and made changes based on what they suggested.
+
+## May
+
+May was a very interesting month for me.
+
+After giving my **5th interview**, ==I finally got an internship.== I was so happy because I had been waiting for this since 2025.
+
+Around the same time, while marketing BeeBot AI on LinkedIn, one founder appreciated my marketing efforts and asked me to join his startup's founding engineering team. I was interested and asked about the process, though it moved very slowly.
+
+## June
+
+At my internship, it was mostly learning every single day.
+
+This was also my first time going to an office. The workspace, people, and culture felt totally new, and I really loved that experience. Meanwhile, for that founding team role, I got an assessment to build a product. I built it and submitted it.
+
+## July
+
+July felt a bit boring at work, just continuing to learn at the internship.
+
+Then I got an update about the founding team role. They liked the product I built, **but they asked me to relocate to their city**. Since I am still studying in college, I couldn't move there, so ==the offer got cancelled.==
+
+I also went on a **trip to Kerala** this month. After a long gap, it felt really good.
+
+## August
+
+I got a freelance chance to build a website for a **central government organisation**. Even though my work was a small part of something so big, I felt really proud doing it. Other than this, nothing much special happened.
+
+## September
+
+I kept working on that central government project. Because of that, I completely lost focus on my college studies, and I felt very bad about it.
+
+## October
+
+Nothing much happened in October. I don't even properly remember what I did this month.
+
+## November
+
+Personally, November went really well with my friends. My semester also got over. Nothing else major happened, just a happy month.
+
+## December
+
+Vacation started, so I came back home and started relaxing.
+
+I have lovely friends working in a **central government bank**, so I spend most of my time there observing their work while doing my own personal and internship work on the side.
+
+I also went along with my **dad, who is an electrician**. With him, I learned ==how to fit borewell motors and how to make starter panels for them==, along with a few other cool things.
+
+Right now, I am also building **two really cool projects**. I'll share about them soon.
+
+---
+
+> That was my 2026. Simple, messy, full of experiments, and honestly a lot of fun.
+
+Thank you for reading my first blog post here. You can check out [BeeBot AI](https://beebot-ai.vercel.app), see my work on [GitHub](https://github.com/Dhayanithi-545), or [message me](/#contact) anytime.

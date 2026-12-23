@@ -12,9 +12,54 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       react(),
       devContactApi(),
+      devVerifyEditorApi(),
     ],
   }
 })
+
+// ── Local dev handler for POST /api/verify-editor ──────────────────────────
+function devVerifyEditorApi() {
+  return {
+    name: 'dev-verify-editor-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/verify-editor', (req, res) => {
+        res.setHeader('Content-Type', 'application/json')
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ error: 'Method not allowed' }))
+          return
+        }
+
+        let raw = ''
+        req.on('data', chunk => { raw += chunk })
+        req.on('end', () => {
+          let body = {}
+          try { body = JSON.parse(raw) } catch {
+            res.statusCode = 400
+            res.end(JSON.stringify({ error: 'Invalid JSON' }))
+            return
+          }
+
+          const expected = process.env.BLOG_EDITOR_CODE
+          if (!expected) {
+            res.statusCode = 500
+            res.end(JSON.stringify({ error: 'BLOG_EDITOR_CODE is not set in .env' }))
+            return
+          }
+
+          if (typeof body.code === 'string' && body.code.trim() === expected.trim()) {
+            res.statusCode = 200
+            res.end(JSON.stringify({ ok: true }))
+          } else {
+            res.statusCode = 401
+            res.end(JSON.stringify({ error: 'Incorrect editor code.' }))
+          }
+        })
+      })
+    },
+  }
+}
 
 // ── Local dev handler for POST /api/contact ────────────────────────────────
 function devContactApi() {

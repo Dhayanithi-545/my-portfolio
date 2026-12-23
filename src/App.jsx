@@ -1,14 +1,22 @@
-import React from 'react';
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import {
-  Sun, Moon, ArrowUpRight, LucideGithub, LucideLinkedin, Mail, MapPin,
-  Send, CheckCircle, AlertCircle, Loader2, ExternalLink, Lock,
+  ArrowUpRight, LucideGithub, LucideLinkedin, MapPin,
+  Send, CheckCircle, AlertCircle, Loader2, ExternalLink, Lock, BookOpen,
 } from 'lucide-react';
+import {
+  BackgroundLayers,
+  FloatingDock,
+  Tag,
+  Rule,
+  SectionLabel,
+  SOCIALS,
+} from './components/SharedUI';
+import Blogs from './pages/Blogs';
+import BlogPost from './pages/BlogPost';
 
 // ── Assets ────────────────────────────────────────────────────────────────────
 import photo      from './assets/dhayanithi.png';
-import newsBg     from './assets/news.svg';
-import binaryBg   from './assets/binary-black.svg';
 import beebotImg  from './assets/beebot.png';
 import resumeImg  from './assets/resume-labs.png';
 import timesImg   from './assets/timesofworld.png';
@@ -172,12 +180,6 @@ const SKILLS = [
   { label: 'Tools',     items: ['Git', 'JWT', 'OAuth2', 'Vercel', 'Netlify', 'Figma', 'n8n', 'Linux'] },
 ];
 
-const SOCIALS = [
-  { label: 'GitHub',   tooltip: 'Repositories', Icon: LucideGithub,   href: 'https://github.com/Dhayanithi-545',                                       isMailto: false },
-  { label: 'LinkedIn', tooltip: 'Profile',       Icon: LucideLinkedin, href: 'https://www.linkedin.com/in/dhayanithi-anandan-69199a322/',               isMailto: false },
-  { label: 'Email',    tooltip: 'Send a mail',   Icon: Mail,           href: 'mailto:dhayanithianandan@gmail.com',                                       isMailto: true  },
-];
-
 const HACKATHONS = [
   {
     event: 'NXTGEN Hackathon, SRM University', project: 'ResQMap',
@@ -305,64 +307,6 @@ const GLOBAL_CSS = `
   }
 `;
 
-// ── Tag ───────────────────────────────────────────────────────────────────────
-const Tag = ({ dark, children }) => (
-  <span style={{
-    fontFamily: dark ? "'JetBrains Mono', 'Courier New', monospace" : "'Lora', Georgia, serif",
-    fontSize: '11px',
-    fontWeight: dark ? 500 : 600,
-    letterSpacing: '0.04em',
-    padding: '3px 10px',
-    borderRadius: '3px',
-    border: dark ? '1px solid rgba(52,211,153,0.22)' : '1px solid #9ca3af',
-    background: dark ? 'rgba(6,78,59,0.16)' : 'rgba(255,255,255,0.72)',
-    color: dark ? '#6ee7b7' : '#1c1917',
-    display: 'inline-block',
-  }}>
-    {children}
-  </span>
-);
-
-// ── Rule ──────────────────────────────────────────────────────────────────────
-const Rule = ({ dark }) => (
-  <div style={{ margin: '52px 0' }}>
-    {dark
-      ? <div style={{ borderTop: '1px solid #27272a' }} />
-      : <>
-          <div style={{ borderTop: '3px solid #1c1917', marginBottom: '2px' }} />
-          <div style={{ borderTop: '1px solid #44403c' }} />
-        </>
-    }
-  </div>
-);
-
-// ── Section Label ─────────────────────────────────────────────────────────────
-const SectionLabel = ({ dark, children }) => (
-  <div style={{ marginBottom: '36px' }}>
-    {dark ? (
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", color: '#4ade80', fontSize: '13px' }}>{'>'}</span>
-        <h2 style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '10px', letterSpacing: '0.25em', textTransform: 'uppercase',
-          color: '#a1a1aa', margin: 0, fontWeight: 500,
-        }}>{children}</h2>
-        <div style={{ flex: 1, borderTop: '1px solid #27272a' }} />
-      </div>
-    ) : (
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <div style={{ flex: 1, borderTop: '2px solid #44403c' }} />
-        <h2 style={{
-          fontFamily: "'Playfair Display', Georgia, serif",
-          fontSize: '10px', letterSpacing: '0.38em', textTransform: 'uppercase',
-          color: '#1c1917', margin: 0, fontWeight: 900,
-        }}>{children}</h2>
-        <div style={{ flex: 1, borderTop: '2px solid #44403c' }} />
-      </div>
-    )}
-  </div>
-);
-
 // ── "Now" wire strip ──────────────────────────────────────────────────────────
 // The masthead's live ticker: every role currently running, each one linked.
 const NowWire = ({ dark }) => {
@@ -429,109 +373,31 @@ const NowWire = ({ dark }) => {
             </React.Fragment>
           );
         })}
+              <span className="now-sep" aria-hidden="true" style={{ color: dark ? '#3f3f46' : '#d6d3d1', fontSize: '11px' }}>
+                {dark ? '/' : '·'}
+              </span>
+              <Link
+                to="/blogs"
+                className="now-item"
+                style={{ color: dark ? '#4ade80' : '#1c1917' }}
+                onMouseEnter={e => { e.currentTarget.style.background = hoverBg; }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
+              >
+                <BookOpen size={11} style={{ alignSelf: 'center', flexShrink: 0 }} />
+                <span style={{
+                  fontFamily: dark ? mono : disp,
+                  fontSize: '9px', fontWeight: 700,
+                  letterSpacing: '0.14em', textTransform: 'uppercase',
+                  color: dark ? '#52525b' : '#78716c',
+                }}>Journal</span>
+                <span style={{
+                  fontFamily: dark ? mono : ser,
+                  fontSize: '13px', fontWeight: dark ? 500 : 600,
+                  textDecoration: 'underline',
+                  textUnderlineOffset: '3px',
+                }}>Blogs</span>
+              </Link>
       </div>
-    </div>
-  );
-};
-
-// ── Floating Dock ─────────────────────────────────────────────────────────────
-const FloatingDock = ({ dark, onToggle, visible }) => {
-  const iconBg   = dark ? 'rgba(39,39,42,0.82)'  : 'rgba(231,229,228,0.82)';
-  const iconHover= dark ? 'rgba(63,63,70,0.9)'   : 'rgba(209,207,205,0.9)';
-  const iconClr  = dark ? '#a1a1aa' : '#57534e';
-  const iconClrH = dark ? '#4ade80' : '#0c0a09';
-  const divClr   = dark ? 'rgba(63,63,70,0.6)' : 'rgba(120,113,108,0.3)';
-
-  const itemStyle = (hovered) => ({
-    position: 'relative',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    width: '44px', height: '44px', borderRadius: '12px',
-    background: hovered ? iconHover : iconBg,
-    color: hovered ? iconClrH : iconClr,
-    border: 'none', cursor: 'pointer', textDecoration: 'none',
-    backdropFilter: 'blur(10px)',
-    transition: 'background 180ms ease, color 180ms ease, transform 180ms ease, width 160ms cubic-bezier(.25,1,.5,1), height 160ms cubic-bezier(.25,1,.5,1)',
-    flexShrink: 0,
-  });
-
-  return (
-    <div style={{
-      position: 'fixed', bottom: '20px', left: '50%',
-      transform: `translateX(-50%) translateY(${visible ? '0' : 'calc(100% + 28px)'})`,
-      transition: 'transform 300ms cubic-bezier(.4,0,.2,1)',
-      zIndex: 50,
-      display: 'flex', alignItems: 'center', gap: '6px',
-      padding: '8px 12px',
-      borderRadius: '18px',
-      background: dark ? 'rgba(15,15,15,0.72)' : 'rgba(253,248,240,0.82)',
-      backdropFilter: 'blur(14px)',
-      boxShadow: dark
-        ? 'rgba(255,255,255,0.06) 0 0 0 1px inset, 0 8px 32px rgba(0,0,0,0.5)'
-        : 'rgba(0,0,0,0.10) 0 0 0 1px inset, 0 8px 32px rgba(0,0,0,0.12)',
-    }}>
-      {SOCIALS.map(({ label, tooltip, Icon, href, isMailto }) => (
-        <DockItem key={label} tooltip={tooltip} itemStyle={itemStyle}>
-          <a href={href} target={isMailto ? undefined : '_blank'}
-            rel={isMailto ? undefined : 'noopener noreferrer'}
-            aria-label={label}
-            style={{ ...itemStyle(false), textDecoration: 'none' }}
-            onMouseEnter={e => { Object.assign(e.currentTarget.style, { background: iconHover, color: iconClrH, transform: 'translateY(-6px) scale(1.12)' }) }}
-            onMouseLeave={e => { Object.assign(e.currentTarget.style, { background: iconBg,    color: iconClr,  transform: 'translateY(0) scale(1)' }) }}
-          >
-            <Icon size={18} strokeWidth={1.75} />
-          </a>
-          <span style={{
-            position: 'absolute', bottom: 'calc(100% + 10px)', left: '50%',
-            transform: 'translateX(-50%)',
-            pointerEvents: 'none',
-            background: 'rgba(15,15,15,0.85)', color: '#fff',
-            fontFamily: "'JetBrains Mono', monospace", fontSize: '10px',
-            fontWeight: 500, letterSpacing: '0.04em',
-            padding: '4px 9px', borderRadius: '6px', whiteSpace: 'nowrap',
-            backdropFilter: 'blur(6px)',
-            opacity: 0, transition: 'opacity 120ms ease',
-          }}
-          className="dock-tt">{tooltip}</span>
-        </DockItem>
-      ))}
-
-      <div style={{ width: '1px', height: '26px', background: divClr, margin: '0 2px', flexShrink: 0 }} />
-
-      <DockItem tooltip={dark ? 'Light mode' : 'Dark mode'} itemStyle={itemStyle}>
-        <button onClick={onToggle}
-          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-          style={{ ...itemStyle(false) }}
-          onMouseEnter={e => { Object.assign(e.currentTarget.style, { background: iconHover, color: iconClrH, transform: 'translateY(-6px) scale(1.12)' }) }}
-          onMouseLeave={e => { Object.assign(e.currentTarget.style, { background: iconBg,    color: iconClr,  transform: 'translateY(0) scale(1)' }) }}
-        >
-          {dark ? <Sun size={18} strokeWidth={1.75} /> : <Moon size={18} strokeWidth={1.75} />}
-        </button>
-        <span style={{
-          position: 'absolute', bottom: 'calc(100% + 10px)', left: '50%',
-          transform: 'translateX(-50%)',
-          pointerEvents: 'none',
-          background: 'rgba(15,15,15,0.85)', color: '#fff',
-          fontFamily: "'JetBrains Mono', monospace", fontSize: '10px',
-          fontWeight: 500, letterSpacing: '0.04em',
-          padding: '4px 9px', borderRadius: '6px', whiteSpace: 'nowrap',
-          backdropFilter: 'blur(6px)',
-          opacity: 0, transition: 'opacity 120ms ease',
-        }}
-        className="dock-tt">{dark ? 'Light mode' : 'Dark mode'}</span>
-      </DockItem>
-    </div>
-  );
-};
-
-// Wrapper to show tooltip on hover
-const DockItem = ({ children, tooltip: _t, itemStyle: _s }) => {
-  const ref = useRef(null);
-  const showTip = () => { const tt = ref.current?.querySelector('.dock-tt'); if (tt) tt.style.opacity = '1'; };
-  const hideTip = () => { const tt = ref.current?.querySelector('.dock-tt'); if (tt) tt.style.opacity = '0'; };
-  return (
-    <div ref={ref} style={{ position: 'relative', flexShrink: 0 }}
-      onMouseEnter={showTip} onMouseLeave={hideTip}>
-      {children}
     </div>
   );
 };
@@ -693,43 +559,24 @@ const ContactForm = ({ dark }) => {
   );
 };
 
-// ── App ───────────────────────────────────────────────────────────────────────
-export default function App() {
-  // Read from localStorage synchronously — prevents flash on load
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
-  });
-
-  // Apply class once on mount with NO transition
+// ── Scroll manager for route + hash changes ───────────────────────────────────
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-  }, []);
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+  return null;
+}
 
-  const toggleDark = () => {
-    // Only add transition class during deliberate toggle
-    document.documentElement.classList.add('theme-transitioning');
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    localStorage.setItem('theme', next ? 'dark' : 'light');
-    setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 420);
-  };
-
-  // ── Scroll-hide dock ────────────────────────────────────────────────────
-  const [dockVisible, setDockVisible] = useState(true);
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const cur = window.scrollY;
-      if (cur < 10) { setDockVisible(true); }          // always show near top
-      else if (cur > last + 6) { setDockVisible(false); } // scrolling down
-      else if (last > cur + 4) { setDockVisible(true); }  // scrolling up
-      last = cur;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
+// ── Portfolio Home View ───────────────────────────────────────────────────────
+function PortfolioHome({ dark }) {
   // ── Font references ─────────────────────────────────────────────────────
   const disp = "'Playfair Display', Georgia, serif";
   const ser  = "'Lora', Georgia, serif";
@@ -750,53 +597,6 @@ export default function App() {
   const borderLMuted = { borderLeft: dark ? '1px solid #18181b' : '2px solid #a8a29e', paddingLeft: '20px' };
 
   return (
-    <>
-      {/* Inject global styles once */}
-      <style>{GLOBAL_CSS}</style>
-
-      <div style={{ minHeight: '100vh', color: c.body, position: 'relative' }}>
-
-        {/* ── Layered backgrounds ──────────────────────────────────────── */}
-        {/* Light: newsprint texture */}
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: -1,
-          backgroundImage: `url(${newsBg})`,
-          backgroundSize: 'cover', backgroundPosition: 'center',
-          opacity: dark ? 0 : 1, transition: 'opacity 350ms ease',
-          pointerEvents: 'none',
-        }} />
-        {/* Light: warm amber wash */}
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: -1,
-          background: 'rgba(253,248,240,0.84)',
-          opacity: dark ? 0 : 1, transition: 'opacity 350ms ease',
-          pointerEvents: 'none',
-        }} />
-        {/* Dark: solid base */}
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: -1,
-          background: '#09090b',
-          opacity: dark ? 1 : 0, transition: 'opacity 350ms ease',
-          pointerEvents: 'none',
-        }} />
-        {/* Dark: binary texture */}
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: -1,
-          backgroundImage: `url(${binaryBg})`,
-          backgroundSize: 'cover', backgroundPosition: 'center',
-          opacity: dark ? 1 : 0, transition: 'opacity 350ms ease',
-          pointerEvents: 'none',
-        }} />
-        {/* Dark: scrim for readability */}
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: -1,
-          background: 'rgba(9,9,11,0.78)',
-          opacity: dark ? 1 : 0, transition: 'opacity 350ms ease',
-          pointerEvents: 'none',
-        }} />
-
-        <FloatingDock dark={dark} onToggle={toggleDark} visible={dockVisible} />
-
         <main className="port-main" style={{
           position: 'relative', zIndex: 10,
           maxWidth: '740px', margin: '0 auto',
@@ -1370,6 +1170,60 @@ export default function App() {
             {dark ? '// © 2026 Dhayanithi Anandan — Chennai' : '— Chennai, 2026 —'}
           </p>
         </main>
+  );
+}
+
+// ── Root App (theme + dock + routes) ──────────────────────────────────────────
+export default function App() {
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const toggleDark = () => {
+    document.documentElement.classList.add('theme-transitioning');
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
+    setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 420);
+  };
+
+  // Scroll-hide floating dock
+  const [dockVisible, setDockVisible] = useState(true);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const cur = window.scrollY;
+      if (cur < 10) setDockVisible(true);
+      else if (cur > last + 6) setDockVisible(false);
+      else if (last > cur + 4) setDockVisible(true);
+      last = cur;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const bodyColor = dark ? '#d4d4d8' : '#292524';
+
+  return (
+    <>
+      <style>{GLOBAL_CSS}</style>
+      <ScrollManager />
+
+      <div style={{ minHeight: '100vh', color: bodyColor, position: 'relative' }}>
+        <BackgroundLayers dark={dark} />
+        <FloatingDock dark={dark} onToggle={toggleDark} visible={dockVisible} />
+
+        <Routes>
+          <Route path="/" element={<PortfolioHome dark={dark} />} />
+          <Route path="/blogs" element={<Blogs dark={dark} />} />
+          <Route path="/blogs/:slug" element={<BlogPost dark={dark} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </div>
     </>
   );
