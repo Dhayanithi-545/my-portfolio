@@ -45,7 +45,7 @@ export default async function handler(req, res) {
   }
 
   const repo = process.env.GITHUB_REPO || 'Dhayanithi-545/my-portfolio';
-  const branch = process.env.GITHUB_BRANCH || 'master';
+  const branch = process.env.GITHUB_BRANCH || 'main';
   const filePath = `src/content/blogs/${cleanSlug}.md`;
   const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
 
