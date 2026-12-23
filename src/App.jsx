@@ -14,6 +14,8 @@ import {
 } from './components/SharedUI';
 import Blogs from './pages/Blogs';
 import BlogPost from './pages/BlogPost';
+import BlogWriter from './pages/BlogWriter';
+import ThemePicker from './components/ThemePicker';
 
 // ── Assets ────────────────────────────────────────────────────────────────────
 import photo      from './assets/dhayanithi.png';
@@ -1175,6 +1177,15 @@ function PortfolioHome({ dark }) {
 
 // ── Root App (theme + dock + routes) ──────────────────────────────────────────
 export default function App() {
+  const [hasChosenTheme, setHasChosenTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('theme');
+      return saved === 'dark' || saved === 'light';
+    } catch {
+      return true;
+    }
+  });
+
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
   });
@@ -1183,13 +1194,25 @@ export default function App() {
     document.documentElement.classList.toggle('dark', dark);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const toggleDark = () => {
+  const applyTheme = (nextDark, persist = true) => {
     document.documentElement.classList.add('theme-transitioning');
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    localStorage.setItem('theme', next ? 'dark' : 'light');
+    setDark(nextDark);
+    document.documentElement.classList.toggle('dark', nextDark);
+    if (persist) {
+      try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch { /* ignore */ }
+    }
     setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 420);
+  };
+
+  const toggleDark = () => applyTheme(!dark, true);
+
+  const handleSelectTheme = (nextDark) => {
+    applyTheme(nextDark, true);
+    setHasChosenTheme(true);
+  };
+
+  const handleDismissTheme = () => {
+    setHasChosenTheme(true);
   };
 
   // Scroll-hide floating dock
@@ -1217,10 +1240,20 @@ export default function App() {
       <div style={{ minHeight: '100vh', color: bodyColor, position: 'relative' }}>
         <BackgroundLayers dark={dark} />
         <FloatingDock dark={dark} onToggle={toggleDark} visible={dockVisible} />
+        {!hasChosenTheme && (
+          <ThemePicker
+            dark={dark}
+            onPreview={(nextDark) => applyTheme(nextDark, false)}
+            onSelect={handleSelectTheme}
+            onDismiss={handleDismissTheme}
+          />
+        )}
 
         <Routes>
           <Route path="/" element={<PortfolioHome dark={dark} />} />
           <Route path="/blogs" element={<Blogs dark={dark} />} />
+          <Route path="/blogs/write" element={<BlogWriter dark={dark} />} />
+          <Route path="/blogs/write/:slug" element={<BlogWriter dark={dark} />} />
           <Route path="/blogs/:slug" element={<BlogPost dark={dark} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

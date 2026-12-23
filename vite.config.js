@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
       react(),
       devContactApi(),
       devVerifyEditorApi(),
+      devPublishBlogApi(),
     ],
   }
 })
@@ -50,10 +51,69 @@ function devVerifyEditorApi() {
 
           if (typeof body.code === 'string' && body.code.trim() === expected.trim()) {
             res.statusCode = 200
-            res.end(JSON.stringify({ ok: true }))
+            res.end(JSON.stringify({ ok: true, canPublishLive: Boolean(process.env.GITHUB_TOKEN) }))
           } else {
             res.statusCode = 401
             res.end(JSON.stringify({ error: 'Incorrect editor code.' }))
+          }
+        })
+      })
+    },
+  }
+}
+
+// ── Local dev handler for POST /api/publish-blog ───────────────────────────
+function devPublishBlogApi() {
+  return {
+    name: 'dev-publish-blog-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/publish-blog', (req, res) => {
+        res.setHeader('Content-Type', 'application/json')
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ error: 'Method not allowed' }))
+          return
+        }
+
+        let raw = ''
+        req.on('data', chunk => { raw += chunk })
+        req.on('end', async () => {
+          let body = {}
+          try { body = JSON.parse(raw) } catch {
+            res.statusCode = 400
+            res.end(JSON.stringify({ error: 'Invalid JSON' }))
+            return
+          }
+
+          const expected = process.env.BLOG_EDITOR_CODE
+          if (!expected || typeof body.code !== 'string' || body.code.trim() !== expected.trim()) {
+            res.statusCode = 401
+            res.end(JSON.stringify({ error: 'Incorrect editor code.' }))
+            return
+          }
+
+          if (!process.env.GITHUB_TOKEN) {
+            res.statusCode = 501
+            res.end(JSON.stringify({
+              configured: false,
+              error: 'Live publishing is not connected yet. Add GITHUB_TOKEN in .env / Vercel Environment Variables.',
+            }))
+            return
+          }
+
+          try {
+            const { default: publishHandler } = await import('./api/publish-blog.js')
+            const mockReq = { method: 'POST', body }
+            const mockRes = {
+              status(code) { res.statusCode = code; return mockRes },
+              json(payload) { res.end(JSON.stringify(payload)); return mockRes },
+            }
+            await publishHandler(mockReq, mockRes)
+          } catch (err) {
+            console.error('[dev-publish-blog-api] Error:', err)
+            res.statusCode = 500
+            res.end(JSON.stringify({ error: 'Failed to publish post.' }))
           }
         })
       })

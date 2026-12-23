@@ -1,7 +1,7 @@
 ---
 title: "My 2026, Month by Month"
 subtitle: "What I built, what went wrong, and a lot of movies."
-excerpt: "From getting rejected in interviews and losing money in the stock market, to cold calls during lunch, my first internship, a Kerala trip, and helping my dad with borewell motors. Here is my 2026."
+excerpt: "From getting rejected in interviews and losing money, to cold calls during lunch, my first internship, and helping my dad on his work. Here is my 2026."
 date: "2026-12-23"
 category: "Year in Review"
 tags: ["2026", "Personal"]
@@ -43,11 +43,17 @@ April was packed and honestly a little overwhelming in a good way.
 
 I finished building BeeBot AI and completed the project for my first client. Through my cold calling, I also got a **second freelance client**.
 
+During this time, I started building a full stack website for **[Arushi Sewa Sansthan](https://arushi-ngo-frontend.vercel.app)**, an NGO based in Delhi. ==It turned out to be a really good experience.==
+
+I also spoke with an **American businessman** and tried pitching him for a few projects. I couldn't close the deal, ==but I'm glad I still gave it a shot.==
+
 At the end of the month, I started reaching out to founders to market BeeBot AI. I got good feedback from them and made changes based on what they suggested.
 
 ## May
 
 May was a very interesting month for me.
+
+I continued working on the full stack website for the **Delhi NGO**, learning a lot while building something meaningful.
 
 After giving my **5th interview**, ==I finally got an internship.== I was so happy because I had been waiting for this since 2025.
 
@@ -73,7 +79,7 @@ I got a freelance chance to build a website for a **central government organisat
 
 ## September
 
-I kept working on that central government project. Because of that, I completely lost focus on my college studies, and I felt very bad about it.
+I kept working on that central government project. Also I lost interest on my college studies. Literally felt like why am I going to college.
 
 ## October
 
@@ -89,7 +95,7 @@ Vacation started, so I came back home and started relaxing.
 
 I have lovely friends working in a **central government bank**, so I spend most of my time there observing their work while doing my own personal and internship work on the side.
 
-I also went along with my **dad, who is an electrician**. With him, I learned ==how to fit borewell motors and how to make starter panels for them==, along with a few other cool things.
+I also went along with my **dad, who is an electrician**. With him, I learned ==how to fit borewell motors and how to make starter panels for them==, along with a few other cool things. Also tried using AI ono the workplace and made some fun using it.
 
 Right now, I am also building **two really cool projects**. I'll share about them soon.
 

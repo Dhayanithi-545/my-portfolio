@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Search } from 'lucide-react';
+import { ArrowLeft, Search, PenLine } from 'lucide-react';
 import { FONTS, getColors } from '../components/SharedUI';
 import { getAllPosts, formatPostDate } from '../utils/blogService';
 
@@ -80,19 +80,49 @@ export default function Blogs({ dark }) {
             {'// writing'}
           </p>
         )}
-        <h1
+        <div
           style={{
-            fontFamily: BLOG_HEAD,
-            fontSize: 'clamp(2rem, 6vw, 2.75rem)',
-            fontWeight: 800,
-            color: c.heading,
-            lineHeight: 1.08,
-            letterSpacing: '-0.025em',
-            margin: '0 0 10px',
+            display: 'flex',
+            alignItems: 'baseline',
+            justifyContent: 'space-between',
+            gap: '16px',
+            flexWrap: 'wrap',
+            marginBottom: '10px',
           }}
         >
-          Blogs
-        </h1>
+          <h1
+            style={{
+              fontFamily: BLOG_HEAD,
+              fontSize: 'clamp(2rem, 6vw, 2.75rem)',
+              fontWeight: 800,
+              color: c.heading,
+              lineHeight: 1.08,
+              letterSpacing: '-0.025em',
+              margin: 0,
+            }}
+          >
+            Blogs
+          </h1>
+          <Link
+            to="/blogs/write"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              padding: '6px 12px',
+              borderRadius: '6px',
+              border: `1px solid ${c.border}`,
+              fontFamily: dark ? FONTS.mono : BLOG_BODY,
+              fontSize: '12.5px',
+              fontWeight: 500,
+              color: c.heading2,
+              textDecoration: 'none',
+            }}
+          >
+            <PenLine size={13} />
+            Write
+          </Link>
+        </div>
         <p
           style={{
             fontFamily: BLOG_BODY,
@@ -164,6 +194,11 @@ export default function Blogs({ dark }) {
                 }}
               >
                 {formatPostDate(post.date)} · {post.readTime.label}
+                {(post.isLocal || post.isLocalOverride) && (
+                  <span style={{ color: dark ? '#4ade80' : '#78716c', marginLeft: '8px' }}>
+                    {post.isLocal ? 'Draft' : 'Edited locally'}
+                  </span>
+                )}
               </p>
 
               <h2

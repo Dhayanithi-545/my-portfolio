@@ -608,3 +608,18 @@ html, body { overflow-x: clip; }
     padding-left: 18px;
   }
 }
+
+@media (max-width: 860px) {
+  .writer-split-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .writer-split-grid article {
+    padding-left: 0 !important;
+    border-left: none !important;
+    padding-top: 24px;
+    border-top: 1px solid #d6d3d1;
+  }
+  .dark .writer-split-grid article {
+    border-top-color: #27272a;
+  }
+}

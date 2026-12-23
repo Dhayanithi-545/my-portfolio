@@ -26,5 +26,8 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Incorrect editor code.' });
   }
 
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({
+    ok: true,
+    canPublishLive: Boolean(process.env.GITHUB_TOKEN),
+  });
 }

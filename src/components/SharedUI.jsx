@@ -421,6 +421,7 @@ export const FloatingDock = ({ dark, onToggle, visible }) => {
       <DockItem>
         <button
           type="button"
+          data-theme-toggle="true"
           onClick={onToggle}
           aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
           style={baseStyle(false)}
