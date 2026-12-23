@@ -45,13 +45,13 @@ const EXPERIENCE = [
     location: 'Chennai, India',
     kicker: 'Internship · Murugappa Group · Electric commercial vehicles',
     description:
-      'Building AI-powered applications and automations at one of India’s leading electric commercial vehicle manufacturers — taking manual internal workflows and turning them into systems that run themselves.',
+      'Working on MCP servers, agentic AI systems, and internal automations at one of India’s leading electric commercial vehicle manufacturers, turning manual workflows into systems that run themselves.',
     highlights: [
-      'Developing production AI applications grounded on internal business data and processes',
-      'Designing automations that strip repetitive manual steps out of day-to-day operations',
-      'Working end to end — data plumbing, model orchestration, and the interfaces people actually use',
+      'Building MCP servers and agentic AI systems grounded on internal business data and workflows',
+      'Designing automations that remove repetitive manual steps from day to day operations',
+      'Working with pipeline files (new to this and still learning) along with end to end orchestration and interfaces',
     ],
-    tech: ['Python', 'LLM Orchestration', 'RAG', 'Automation'],
+    tech: ['Python', 'MCP Servers', 'Agentic AI Systems', 'LLM Orchestration', 'RAG', 'Pipeline Files', 'Automation'],
   },
   // {
   //   role: 'Co-Founder',
