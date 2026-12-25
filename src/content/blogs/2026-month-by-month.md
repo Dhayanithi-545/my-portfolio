@@ -2,12 +2,14 @@
 title: "My 2026, Month by Month"
 subtitle: "What I built, what went wrong, and a lot of movies."
 excerpt: "From getting rejected in interviews and losing money, to cold calls during lunch, my first internship, and helping my dad on his work. Here is my 2026."
-date: "2026-12-23"
+date: "2026-12-25"
 category: "Year in Review"
 tags: ["2026", "Personal"]
 featured: true
 published: true
 ---
+
+Merry Merry Christmas everyone.
 
 This year was not some perfect success story. It had rejections, small wins, confusion, happy days, and boring days. Honestly, I just tried a lot of things and learned along the way.
 
@@ -43,7 +45,7 @@ April was packed and honestly a little overwhelming in a good way.
 
 I finished building BeeBot AI and completed the project for my first client. Through my cold calling, I also got a **second freelance client**.
 
-During this time, I started building a full stack website for **[Arushi Sewa Sansthan](https://arushi-ngo-frontend.vercel.app)**, an NGO based in Delhi. ==It turned out to be a really good experience.==
+During this time, I started building a full stack website for **[Arushi Sewa Sansthan](https://arushi-ngo-frontend.vercel.app)**, an NGO based in Delhi(Go & Support them guys). ==It turned out to be a really good experience.==
 
 I also spoke with an **American businessman** and tried pitching him for a few projects. I couldn't close the deal, ==but I'm glad I still gave it a shot.==
 
@@ -55,7 +57,7 @@ May was a very interesting month for me.
 
 I continued working on the full stack website for the **Delhi NGO**, learning a lot while building something meaningful.
 
-After giving my **5th interview**, ==I finally got an internship.== I was so happy because I had been waiting for this since 2025.
+After giving my **5th interview**, ==I finally got an internship.== Tbh, I'm expecting internship for a long time. But, when I got selected it was a mixed feeling, donno why.
 
 Around the same time, while marketing BeeBot AI on LinkedIn, one founder appreciated my marketing efforts and asked me to join his startup's founding engineering team. I was interested and asked about the process, though it moved very slowly.
 
@@ -93,7 +95,7 @@ Personally, November went really well with my friends. My semester also got over
 
 Vacation started, so I came back home and started relaxing.
 
-I have lovely friends working in a **central government bank**, so I spend most of my time there observing their work while doing my own personal and internship work on the side.
+I have lovely friends working in a **Government bank**, so I spend most of my time there observing their work while doing my own personal and internship work on the side.
 
 I also went along with my **dad, who is an electrician**. With him, I learned ==how to fit borewell motors and how to make starter panels for them==, along with a few other cool things. Also tried using AI ono the workplace and made some fun using it.
 

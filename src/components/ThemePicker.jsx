@@ -22,8 +22,8 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
     target.animate(
       [
         { transform: 'scale(1)', boxShadow: `0 0 0 0px ${ringColor}` },
-        { transform: 'scale(1.32)', boxShadow: `0 0 0 8px rgba(74,222,128,0)` },
-        { transform: 'scale(0.95)', boxShadow: '0 0 0 0px rgba(0,0,0,0)' },
+        { transform: 'scale(1.3)', boxShadow: '0 0 0 8px rgba(74,222,128,0)' },
+        { transform: 'scale(0.96)', boxShadow: '0 0 0 0px rgba(0,0,0,0)' },
         { transform: 'scale(1)', boxShadow: '0 0 0 0px rgba(0,0,0,0)' },
       ],
       { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
@@ -55,30 +55,25 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
     const dx = toX - fromX;
     const dy = toY - fromY;
 
-    // Gentle sideways curve so the movement reads like a falling star
     const curveX = dx >= 0 ? Math.max(55, dx * 0.25) : Math.min(-55, dx * 0.25);
     const glow = isDark
-      ? '0 0 22px rgba(74, 222, 128, 0.9), 0 0 42px rgba(74, 222, 128, 0.45)'
-      : '0 0 20px rgba(28, 25, 23, 0.55), 0 0 36px rgba(120, 113, 108, 0.35)';
+      ? '0 0 22px rgba(74, 222, 128, 0.85), 0 0 42px rgba(74, 222, 128, 0.4)'
+      : '0 0 18px rgba(28, 25, 23, 0.5), 0 0 34px rgba(120, 113, 108, 0.3)';
 
-    // Spawn a tiny glowing star streak following the same arc
     const star = trailRef.current;
     if (star) {
       star.style.opacity = '1';
       star.animate(
         [
+          { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
           {
-            transform: 'translate(-50%, -50%) scale(1)',
-            opacity: 0,
-          },
-          {
-            transform: `translate(calc(-50% + ${dx * 0.2 + curveX * 0.7}px), calc(-50% + ${dy * 0.18}px)) scale(1.25)`,
-            opacity: 0.95,
+            transform: `translate(calc(-50% + ${dx * 0.2 + curveX * 0.7}px), calc(-50% + ${dy * 0.18}px)) scale(1.2)`,
+            opacity: 0.92,
             offset: 0.24,
           },
           {
-            transform: `translate(calc(-50% + ${dx * 0.6 + curveX}px), calc(-50% + ${dy * 0.55}px)) scale(0.95)`,
-            opacity: 0.85,
+            transform: `translate(calc(-50% + ${dx * 0.6 + curveX}px), calc(-50% + ${dy * 0.55}px)) scale(0.9)`,
+            opacity: 0.8,
             offset: 0.58,
           },
           {
@@ -94,23 +89,20 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
       [
         {
           transform: 'translateX(-50%) translate(0px, 0px) scale(1) rotate(0deg)',
-          borderRadius: '8px',
+          borderRadius: '999px',
           opacity: 1,
-          boxShadow: isDark
-            ? '0 8px 24px rgba(0,0,0,0.45)'
-            : '0 8px 24px rgba(28,25,23,0.16)',
         },
         {
-          transform: `translateX(-50%) translate(${dx * 0.18 + curveX * 0.7}px, ${dy * 0.16}px) scale(0.62) rotate(-6deg)`,
+          transform: `translateX(-50%) translate(${dx * 0.18 + curveX * 0.7}px, ${dy * 0.16}px) scale(0.55) rotate(-6deg)`,
           borderRadius: '999px',
-          opacity: 0.98,
+          opacity: 0.96,
           boxShadow: glow,
           offset: 0.28,
         },
         {
-          transform: `translateX(-50%) translate(${dx * 0.58 + curveX}px, ${dy * 0.54}px) scale(0.3) rotate(5deg)`,
+          transform: `translateX(-50%) translate(${dx * 0.58 + curveX}px, ${dy * 0.54}px) scale(0.28) rotate(5deg)`,
           borderRadius: '999px',
-          opacity: 0.92,
+          opacity: 0.9,
           boxShadow: glow,
           offset: 0.62,
         },
@@ -151,26 +143,59 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
     flyToDock(nextDark, () => onSelect(nextDark));
   };
 
+  // Theme-matched translucent surfaces so the bar blends smoothly into either mode
+  const barBg = dark ? 'rgba(15, 15, 17, 0.78)' : 'rgba(253, 248, 240, 0.84)';
+  const barBorder = dark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(28, 25, 23, 0.13)';
+  const barShadow = dark
+    ? '0 8px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+    : '0 8px 28px rgba(28, 25, 23, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6)';
+
+  const activeBtnBg = dark ? 'rgba(74, 222, 128, 0.15)' : 'rgba(28, 25, 23, 0.9)';
+  const activeBtnColor = dark ? '#4ade80' : '#fdf8f0';
+  const activeBtnBorder = dark ? 'rgba(74, 222, 128, 0.3)' : 'rgba(28, 25, 23, 0.9)';
+
+  const inactiveColor = dark ? '#a1a1aa' : '#57534e';
+
+  const btnBase = (isActive) => ({
+    flex: 1,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '6px',
+    height: '28px',
+    padding: '0 14px',
+    borderRadius: '999px',
+    border: `1px solid ${isActive ? activeBtnBorder : 'transparent'}`,
+    background: isActive ? activeBtnBg : 'transparent',
+    color: isActive ? activeBtnColor : inactiveColor,
+    fontFamily: BLOG_FONT,
+    fontSize: '12px',
+    fontWeight: isActive ? 600 : 500,
+    letterSpacing: '0.01em',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
+    transition: 'background-color 220ms ease, color 220ms ease, border-color 220ms ease',
+  });
+
   return (
     <>
-      {/* Subtle falling-star glow dot that travels along the arc */}
       <div
         ref={trailRef}
         aria-hidden="true"
         style={{
           position: 'fixed',
-          top: '36px',
+          top: '30px',
           left: '50%',
           zIndex: 89,
-          width: '14px',
-          height: '14px',
+          width: '12px',
+          height: '12px',
           borderRadius: '999px',
           pointerEvents: 'none',
           opacity: 0,
           background: dark ? '#4ade80' : '#1c1917',
           boxShadow: dark
             ? '0 0 18px 6px rgba(74,222,128,0.65)'
-            : '0 0 16px 5px rgba(28,25,23,0.4)',
+            : '0 0 16px 5px rgba(28,25,23,0.35)',
         }}
       />
 
@@ -180,87 +205,49 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
         aria-label="Choose display theme"
         style={{
           position: 'fixed',
-          top: '16px',
+          top: '14px',
           left: '50%',
-          transform: `translateX(-50%) translateY(${hidden ? '-16px' : '0'})`,
+          transform: `translateX(-50%) translateY(${hidden ? '-14px' : '0'})`,
           opacity: hidden ? 0 : 1,
-          transition: 'opacity 180ms ease, transform 180ms ease, background-color 220ms ease, border-color 220ms ease',
+          transition:
+            'opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease',
           zIndex: 90,
-          width: 'min(360px, calc(100vw - 32px))',
+          width: 'min(410px, calc(100vw - 28px))',
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
-          padding: '8px 34px 8px 10px',
-          borderRadius: '8px',
-          background: dark ? '#111113' : '#fdf8f0',
-          border: `1.5px solid ${dark ? '#27272a' : '#1c1917'}`,
-          boxShadow: dark
-            ? '0 8px 24px rgba(0,0,0,0.45)'
-            : '0 8px 24px rgba(28,25,23,0.16)',
+          gap: '4px',
+          padding: '4px 30px 4px 5px',
+          borderRadius: '999px',
+          background: barBg,
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+          border: `1px solid ${barBorder}`,
+          boxShadow: barShadow,
           willChange: 'transform, opacity',
         }}
       >
-        {/* Left: Light button (always light colored) */}
         <button
           type="button"
           onMouseEnter={() => onPreview(false)}
           onFocus={() => onPreview(false)}
           onClick={() => handlePick(false)}
-          style={{
-            flex: 1,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px',
-            padding: '7px 14px',
-            borderRadius: '5px',
-            border: `1.5px solid ${!dark ? '#1c1917' : '#d6d3d1'}`,
-            background: '#fdf8f0',
-            color: '#1c1917',
-            fontFamily: BLOG_FONT,
-            fontSize: '12.5px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            boxShadow: !dark ? '0 0 0 1px #1c1917' : 'none',
-            transition: 'border-color 150ms ease, box-shadow 150ms ease',
-          }}
+          style={btnBase(!dark)}
         >
-          <Sun size={13} strokeWidth={2.1} />
+          <Sun size={12.5} strokeWidth={2} />
           Light
         </button>
 
-        {/* Right: Dark button (always dark colored) */}
         <button
           type="button"
           onMouseEnter={() => onPreview(true)}
           onFocus={() => onPreview(true)}
           onClick={() => handlePick(true)}
-          style={{
-            flex: 1,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px',
-            padding: '7px 14px',
-            borderRadius: '5px',
-            border: `1.5px solid ${dark ? '#4ade80' : '#3f3f46'}`,
-            background: '#09090b',
-            color: dark ? '#4ade80' : '#f4f4f5',
-            fontFamily: BLOG_FONT,
-            fontSize: '12.5px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            boxShadow: dark ? '0 0 0 1px rgba(74,222,128,0.45)' : 'none',
-            transition: 'border-color 150ms ease, color 150ms ease, box-shadow 150ms ease',
-          }}
+          style={btnBase(dark)}
         >
-          <Moon size={13} strokeWidth={2.1} />
+          <Moon size={12.5} strokeWidth={2} />
           Dark
         </button>
 
-        {/* Small close X at top-right */}
         <button
           type="button"
           onClick={handleClose}
@@ -268,10 +255,10 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
           style={{
             position: 'absolute',
             top: '50%',
-            right: '8px',
+            right: '7px',
             transform: 'translateY(-50%)',
-            width: '20px',
-            height: '20px',
+            width: '18px',
+            height: '18px',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -280,10 +267,10 @@ export default function ThemePicker({ dark, onPreview, onSelect, onDismiss }) {
             color: dark ? '#71717a' : '#78716c',
             cursor: 'pointer',
             padding: 0,
-            borderRadius: '4px',
+            borderRadius: '999px',
           }}
         >
-          <X size={13} strokeWidth={2.2} />
+          <X size={11.5} strokeWidth={2.2} />
         </button>
       </div>
     </>

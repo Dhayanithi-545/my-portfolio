@@ -11,9 +11,36 @@ import {
   formatPostDate,
 } from '../utils/blogService';
 import { remarkHighlight, getNodeText } from '../utils/remarkHighlight';
+import Snowfall from '../components/Snowfall';
+import SnowControls from '../components/SnowControls';
+
+const DEFAULT_SNOW_SETTINGS = {
+  enabled: true,
+  amount: 24,
+  speed: 1,
+  size: 1,
+};
 
 const BLOG_BODY = "'Inter', system-ui, -apple-system, sans-serif";
 const BLOG_HEAD = "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif";
+const CHRISTMAS_POST_SLUG = '2026-month-by-month';
+const SNOW_STORAGE_KEY = 'blog-snow-settings';
+
+function readSnowSettings() {
+  try {
+    const raw = localStorage.getItem(SNOW_STORAGE_KEY);
+    if (!raw) return DEFAULT_SNOW_SETTINGS;
+    const parsed = JSON.parse(raw);
+    return {
+      enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : DEFAULT_SNOW_SETTINGS.enabled,
+      amount: typeof parsed.amount === 'number' ? parsed.amount : DEFAULT_SNOW_SETTINGS.amount,
+      speed: typeof parsed.speed === 'number' ? parsed.speed : DEFAULT_SNOW_SETTINGS.speed,
+      size: typeof parsed.size === 'number' ? parsed.size : DEFAULT_SNOW_SETTINGS.size,
+    };
+  } catch {
+    return DEFAULT_SNOW_SETTINGS;
+  }
+}
 
 export default function BlogPost({ dark }) {
   const { slug } = useParams();
@@ -23,6 +50,28 @@ export default function BlogPost({ dark }) {
 
   const [progress, setProgress] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [snowSettings, setSnowSettings] = useState(readSnowSettings);
+
+  const updateSnowSettings = (patch) => {
+    setSnowSettings((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        localStorage.setItem(SNOW_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const resetSnowSettings = () => {
+    setSnowSettings(DEFAULT_SNOW_SETTINGS);
+    try {
+      localStorage.removeItem(SNOW_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -136,8 +185,20 @@ export default function BlogPost({ dark }) {
     ),
   };
 
+  const isChristmasPost = post.slug === CHRISTMAS_POST_SLUG;
+
   return (
     <>
+      {isChristmasPost && (
+        <Snowfall
+          dark={dark}
+          enabled={snowSettings.enabled}
+          amount={snowSettings.amount}
+          speed={snowSettings.speed}
+          size={snowSettings.size}
+        />
+      )}
+
       <div
         aria-hidden="true"
         style={{
@@ -230,6 +291,15 @@ export default function BlogPost({ dark }) {
               <Pencil size={12} />
               Edit
             </Link>
+
+            {isChristmasPost && (
+              <SnowControls
+                dark={dark}
+                settings={snowSettings}
+                onChange={updateSnowSettings}
+                onReset={resetSnowSettings}
+              />
+            )}
           </div>
         </div>
 

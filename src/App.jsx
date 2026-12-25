@@ -312,9 +312,15 @@ const GLOBAL_CSS = `
 // ── "Now" wire strip ──────────────────────────────────────────────────────────
 // The masthead's live ticker: every role currently running, each one linked.
 const NowWire = ({ dark }) => {
-  const disp = "'Playfair Display', Georgia, serif";
-  const ser  = "'Lora', Georgia, serif";
-  const mono = "'JetBrains Mono', 'Courier New', monospace";
+  const disp = dark
+    ? "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+    : "'Playfair Display', Georgia, serif";
+  const ser  = dark
+    ? "'Inter', system-ui, -apple-system, sans-serif"
+    : "'Lora', Georgia, serif";
+  const mono = dark
+    ? "'Inter', system-ui, -apple-system, sans-serif"
+    : "'JetBrains Mono', 'Courier New', monospace";
 
   const hoverBg = dark ? 'rgba(6,78,59,0.22)' : 'rgba(28,25,23,0.06)';
 
@@ -438,9 +444,15 @@ const ContactForm = ({ dark }) => {
     } catch { setStatus('error'); }
   };
 
-  const mono  = "'JetBrains Mono', monospace";
-  const serif = "'Lora', Georgia, serif";
-  const disp  = "'Playfair Display', Georgia, serif";
+  const mono  = dark
+    ? "'Inter', system-ui, -apple-system, sans-serif"
+    : "'JetBrains Mono', monospace";
+  const serif = dark
+    ? "'Inter', system-ui, -apple-system, sans-serif"
+    : "'Lora', Georgia, serif";
+  const disp  = dark
+    ? "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+    : "'Playfair Display', Georgia, serif";
 
   const inputBase = (field) => ({
     width: '100%',
@@ -579,10 +591,16 @@ function ScrollManager() {
 
 // ── Portfolio Home View ───────────────────────────────────────────────────────
 function PortfolioHome({ dark }) {
-  // ── Font references ─────────────────────────────────────────────────────
-  const disp = "'Playfair Display', Georgia, serif";
-  const ser  = "'Lora', Georgia, serif";
-  const mono = "'JetBrains Mono', 'Courier New', monospace";
+  // ── Font references (dark mode uses the clean blog fonts) ───────────────
+  const disp = dark
+    ? "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+    : "'Playfair Display', Georgia, serif";
+  const ser  = dark
+    ? "'Inter', system-ui, -apple-system, sans-serif"
+    : "'Lora', Georgia, serif";
+  const mono = dark
+    ? "'Inter', system-ui, -apple-system, sans-serif"
+    : "'JetBrains Mono', 'Courier New', monospace";
 
   // ── Text colour tokens ──────────────────────────────────────────────────
   const c = {
@@ -1165,12 +1183,32 @@ export default function App() {
   });
 
   const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      // No saved choice yet: follow device / browser theme (requires no permission).
+      return Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Follow live OS/browser theme changes while the user has not locked a preference
+  useEffect(() => {
+    if (hasChosenTheme || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => {
+      setDark(e.matches);
+      document.documentElement.classList.toggle('dark', e.matches);
+    };
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, [hasChosenTheme]);
 
   const applyTheme = (nextDark, persist = true) => {
     document.documentElement.classList.add('theme-transitioning');

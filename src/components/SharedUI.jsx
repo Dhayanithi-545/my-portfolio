@@ -61,7 +61,7 @@ export const SOCIALS = [
 // ── Background Layers ─────────────────────────────────────────────────────────
 export const BackgroundLayers = ({ dark }) => (
   <>
-    {/* Light: newsprint texture */}
+    {/* Light: newsprint texture (adjust light-mode opacity here: 0 = hidden, 1 = full) */}
     <div
       style={{
         position: 'fixed',
@@ -70,7 +70,7 @@ export const BackgroundLayers = ({ dark }) => (
         backgroundImage: `url(${newsBg})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        opacity: dark ? 0 : 1,
+        opacity: dark ? 0 : 0.38,
         transition: 'opacity 350ms ease',
         pointerEvents: 'none',
       }}
@@ -136,7 +136,7 @@ export const Tag = ({ dark, children, active = false, onClick }) => {
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       style={{
-        fontFamily: dark ? FONTS.mono : FONTS.ser,
+        fontFamily: dark ? "'Inter', system-ui, -apple-system, sans-serif" : FONTS.ser,
         fontSize: '11px',
         fontWeight: dark ? 500 : 600,
         letterSpacing: '0.04em',
@@ -197,13 +197,13 @@ export const SectionLabel = ({ dark, children, marginBottom = '36px' }) => (
         </span>
         <h2
           style={{
-            fontFamily: FONTS.mono,
-            fontSize: '10px',
-            letterSpacing: '0.25em',
+            fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+            fontSize: '10.5px',
+            letterSpacing: '0.22em',
             textTransform: 'uppercase',
             color: '#a1a1aa',
             margin: 0,
-            fontWeight: 500,
+            fontWeight: 600,
           }}
         >
           {children}
